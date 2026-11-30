@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="lv">
 <head>
-<!-- build: v13 reverse parking variants 2, 3a, 3b, 2026-11-22 -->
+<!-- build: v25 braking two runs in one animation, 2026-11-30 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GoDrive – Mācību materiāli</title>
@@ -58,7 +58,7 @@ footer div{max-width:1080px;margin:0 auto;padding:16px;display:flex;gap:12px;fle
 <body>
 <header><div class="hd">
  <a class="logo" href="#home"><i></i>GoDrive</a>
- <nav><a id="n1" href="#home"></a><a id="n2" href="#parking"></a><a id="n3" href="#reverse"></a><a id="n4" href="#mirrors"></a><a id="n5" href="#markings"></a><button id="lg"></button></nav>
+ <nav><a id="n1" href="#home"></a><a id="n2" href="#parking"></a><a id="n3" href="#reverse"></a><a id="n4" href="#mirrors"></a><a id="n5" href="#markings"></a><a id="n6" href="#cash"></a><a id="n7" href="#uturn"></a><a id="n8" href="#brake"></a><button id="lg"></button></nav>
 </div></header>
 <main>
 <section id="home">
@@ -68,6 +68,9 @@ footer div{max-width:1080px;margin:0 auto;padding:16px;display:flex;gap:12px;fle
   <a class="card" href="#reverse"><h2 id="d1"></h2><p id="d2"></p><span class="btn" id="d3"></span></a>
   <a class="card" href="#mirrors"><h2 id="e1"></h2><p id="e2"></p><span class="btn" id="e3"></span></a>
   <a class="card" href="#markings"><h2 id="g1"></h2><p id="g2"></p><span class="btn" id="g3"></span></a>
+  <a class="card" href="#cash"><h2 id="x1"></h2><p id="x2"></p><span class="btn" id="x3"></span></a>
+  <a class="card" href="#uturn"><h2 id="y1"></h2><p id="y2"></p><span class="btn" id="y3"></span></a>
+  <a class="card" href="#brake"><h2 id="z1"></h2><p id="z2"></p><span class="btn" id="z3"></span></a>
  </div>
 </section>
 <section id="lesson" hidden>
@@ -77,7 +80,7 @@ footer div{max-width:1080px;margin:0 auto;padding:16px;display:flex;gap:12px;fle
   <svg id="s" viewBox="100 0 600 400" role="img">
    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0b73a"/></marker></defs>
    <g id="sc">
-    <g id="bg"></g>
+    <g id="bg"></g><g id="xc"></g>
     <polyline id="trail" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
     <g id="car">
      <rect x="-50" y="-22" width="100" height="44" rx="8" fill="var(--me)"/>
@@ -89,9 +92,10 @@ footer div{max-width:1080px;margin:0 auto;padding:16px;display:flex;gap:12px;fle
     </g>
     <g id="ar"></g>
    </g>
-   <g id="lt"></g>
+   <g id="lt"></g><g id="xt"></g>
    <text id="lbl" text-anchor="middle" font-weight="600" fill="#fff" class="hl"></text>
   </svg>
+  <svg id="cs" viewBox="0 0 360 570" role="img" style="display:none"></svg>
   <svg id="ks" viewBox="0 0 360 480" role="img" style="display:none"></svg>
   <svg id="ms" viewBox="0 0 360 510" role="img" style="display:none"></svg>
   <div><div id="wh"><svg id="whs" viewBox="-30 -30 60 60" aria-hidden="true"><g id="whg"><circle r="23" fill="none" stroke="var(--ink)" stroke-width="5"/><line x1="-23" y1="0" x2="23" y2="0" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="0" x2="0" y2="23" stroke="var(--ink)" stroke-width="4"/><circle r="5" fill="var(--ink)"/><rect x="-3" y="-28" width="6" height="8" fill="var(--sig)"/></g></svg><div><b id="wl"></b><span id="wv"></span></div></div><p id="tip"></p><div class="bar"><button id="pp" class="p"></button><button id="rs"></button><button id="sp"></button></div><ol id="st"></ol></div>
@@ -142,22 +146,28 @@ var UI={
   par:{ph:"Параллельная парковка",psub:"Вид сверху: синяя машина паркуется задним ходом между двумя стоящими у бордюра."},
   rev:{ph:"Парковка задним ходом",psub:"Вид сверху: синяя машина заезжает задним ходом на место между двумя машинами. Место справа от водителя."},
   pause:"Пауза",resume:"Продолжить",again:"Повторить",reset:"Сначала",speed:"Скорость: ",done:"Готово: машина стоит по центру места",f1:"Автошкола GoDrive – учим с 1992 года",
-  lab:{L:"левый задний угол",R:"правый передний угол",B1:"дальний борт соседа",D1:"1–1,5 м",E:"равное расстояние",B2:"расстояние сзади",M:"правое зеркало: контроль",K1:"не доехали",K2:"переехали",K3:"стоп: слишком близко",K4:"углы сблизились"},wh:{g1:"Вперёд",g2:"Задний ход",g0:"Стоим",s:"Руль: ",l:"влево",r:"вправо",c:"прямо",u:"об.",lim:"до упора"},n4:"Зеркала",e1:"Регулировка зеркал",e2:"Как настроить боковые зеркала: горизонт посередине и своя машина на 1/4–1/3 ширины.",e3:"Открыть",mir:{ph:"Регулировка боковых зеркал",psub:"Вид из места водителя: как настроить боковые зеркала, чтобы видеть и соседние полосы, и машины сзади."},ml:{h:"горизонт посередине",c:"своя машина: 1/4–1/3 зеркала",k:"машина сзади всегда у линии горизонта",L:"левое зеркало",R:"правое зеркало",s:"сектор обзора",top:"вид сверху",a:"соседняя полоса",b:"ситуация сзади"},n5:"Разметка",g1:"Дорожная разметка",g2:"Сплошная, прерывистая, двойная и жёлтая линии: где можно пересекать, а где нет.",g3:"Открыть",mk:{ph:"Дорожная разметка",psub:"Вид сверху. Основано на Ceļu satiksmes noteikumi (MK noteikumi Nr. 279), для обучения; не заменяет текст правил."},kl:{k0:"можно: перестроение",k1:"нельзя",k2:"нельзя",k3a:"можно: со стороны прерывистой",k3b:"нельзя: со стороны сплошной",k4:"944: остановка можно",k5:"943: остановка и стоянка запрещены"},
+  lab:{L:"левый задний угол",R:"правый передний угол",B1:"дальний борт соседа",D1:"1–1,5 м",E:"равное расстояние",B2:"расстояние сзади",M:"правое зеркало: контроль",K1:"не доехали",K2:"переехали",K3:"стоп: слишком близко",K4:"углы сблизились",U1:"не касаясь бордюра",U2:"ширина дороги",E1:"тормозной путь"},wh:{g1:"Вперёд",g2:"Задний ход",g0:"Стоим",s:"Руль: ",l:"влево",r:"вправо",c:"прямо",u:"об.",lim:"до упора"},n4:"Зеркала",e1:"Регулировка зеркал",e2:"Как настроить боковые зеркала: горизонт посередине и своя машина на 1/4–1/3 ширины.",e3:"Открыть",mir:{ph:"Регулировка боковых зеркал",psub:"Вид из места водителя: как настроить боковые зеркала, чтобы видеть и соседние полосы, и машины сзади."},ml:{h:"горизонт посередине",c:"своя машина: 1/4–1/3 зеркала",k:"машина сзади всегда у линии горизонта",L:"левое зеркало",R:"правое зеркало",s:"сектор обзора",top:"вид сверху",a:"соседняя полоса",b:"ситуация сзади"},n5:"Разметка",g1:"Дорожная разметка",g2:"Сплошная, прерывистая, двойная и жёлтая линии: где можно пересекать, а где нет.",g3:"Открыть",mk:{ph:"Дорожная разметка",psub:"Вид сверху. Основано на Ceļu satiksmes noteikumi (MK noteikumi Nr. 279), для обучения; не заменяет текст правил."},kl:{k0:"можно: перестроение",k1:"нельзя",k2:"нельзя",k3a:"можно: со стороны прерывистой",k3b:"нельзя: со стороны сплошной",k4:"944: остановка можно",k5:"943: остановка и стоянка запрещены"},
   rev2:{ph:"Парковка задним ходом: вариант 2",psub:"Вид сверху. Вариант 2: машина не доехала до исходной позиции и при заднем ходе приближается к левой (коричневой) машине."},
   rev3:{ph:"Парковка задним ходом: вариант 3а",psub:"Вид сверху. Вариант 3а: исходную позицию переехали; после остановки и выпрямления руля продолжаем как в варианте 1."},
   rev4:{ph:"Парковка задним ходом: вариант 3б",psub:"Вид сверху. Вариант 3б: исходную позицию переехали; затем нужна поправка вперёд, как в варианте 2."},
-  vr:["Вариант 1","Вариант 2: не доехали","Вариант 3а: переехали","Вариант 3б: переехали + вперёд"]},
+  vr:["Вариант 1","Вариант 2: не доехали","Вариант 3а: переехали","Вариант 3б: переехали + вперёд"],
+  n6:"Касса",n7:"Разворот",n8:"Торможение",ev:["Часть 1: пункты 1–2","Часть 2: пункты 3–4"],dn:{ut:"Готово: разворот выполнен",eb:"Готово"},z1:"Экстренное торможение",z2:"На скорости 30 км/ч: проверка безопасности, торможение со всей силы и остановка за кратчайшее время.",z3:"Открыть",eb:{ph:"Экстренное торможение",psub:"Вид сверху: на скорости 30 км/ч просят экстренно остановиться. Для обучения; нюансы и требования экзамена объясняет инструктор."},el:{kmh:"км/ч",b1:"Сзади близко машина: тормозить опасно",ok:"Сзади никого нет",br1:"Тормоз до упора",br2:"АБС работает: колёса не блокируются",st:"Стоим"},y1:"Разворот на проезжей части",y2:"Разворот за три движения: разрешённое место, безопасность, ширина дороги и три движения.",y3:"Открыть",ut:{ph:"Разворот на проезжей части",psub:"Вид сверху: синяя машина разворачивается за три движения: вперёд, назад, вперёд. Для обучения; нюансы и требования экзамена объясняет инструктор."},ul:{ns:"знака нет",nl:"запрещающей разметки нет",b1:"Помеха: другому водителю",b2:"придётся менять скорость или направление",ok:"Помех нет: можно начинать",chk:"Убеждаемся в безопасности"},x1:"Кассовый аппарат",x2:"Упражнение экзамена: подъехать к аппарату, остановиться на расстоянии 10 см от зеркала и нажать кнопку. Главное: скорость.",x3:"Открыть",
+  ca:{ph:"Кассовый аппарат",psub:"Вид сверху, крупный план и вид сзади. Для обучения; нюансы и требования экзамена объясняет инструктор."},
+  cl:{v:"скорость",m:"кассовый аппарат",k0:"чем ближе, тем медленнее",lm:"последний метр: как можно медленнее",g:"10 см",sh:"уровень плеча",top:"крупный план",front:"вид сзади",n:"нейтраль",hb:"стояночный тормоз",btn:"кнопка",mf:"слишком быстро: проскочили",mfar:"слишком далеко: не дотянуться",mnear:"слишком близко: можно задеть",mok:"правильно",reason:"Причина почти всегда в скорости",c1:"Медленно: чем ближе, тем медленнее",c2:"Последний метр как можно медленнее",c3:"От зеркала до аппарата 10 см, на глаз",c4:"Нейтраль и стояночный тормоз",c5:"Окно, рука, кнопка"}},
  lv:{n1:"Sākums",n2:"Paralēlā",n3:"Atpakaļgaitā",lg:"Русский",h1:"Mācību materiāli",lead:"Autoskolas GoDrive uzskates materiāli gatavošanai praktiskajam eksāmenam.",
   c1:"Paralēlā novietošana",c2:"Animācija no augšas: pieci posmi un vizuālie orientieri autovadītājam.",c3:"Atvērt",
   d1:"Novietošana atpakaļgaitā",d2:"Iebraukšana atpakaļgaitā vietā starp divām automašīnām (kā pie lielveikala): trīs posmi un orientieri.",d3:"Atvērt",
   par:{ph:"Paralēlā novietošana",psub:"Skats no augšas: zilā automašīna ar atpakaļgaitu novietojas starp divām automašīnām, kas stāv pie apmales."},
   rev:{ph:"Novietošana atpakaļgaitā",psub:"Skats no augšas: zilā automašīna ar atpakaļgaitu iebrauc vietā starp divām automašīnām. Vieta atrodas pa labi no vadītāja."},
   pause:"Pauze",resume:"Turpināt",again:"Atkārtot",reset:"No sākuma",speed:"Ātrums: ",done:"Gatavs: automašīna stāv vietas vidū",f1:"Autoskola GoDrive – mācām kopš 1992. gada",
-  lab:{L:"kreisais aizmugures stūris",R:"labais priekšējais stūris",B1:"kaimiņa tālākais sāns",D1:"1–1,5 m",E:"vienāds attālums",B2:"attālums aizmugurē",M:"labais spogulis: kontrole",K1:"nepabraucām",K2:"pārbraucām",K3:"stop: pārāk tuvu",K4:"stūri tuvu"},wh:{g1:"Uz priekšu",g2:"Atpakaļgaita",g0:"Stāvam",s:"Stūre: ",l:"pa kreisi",r:"pa labi",c:"taisni",u:"apgr.",lim:"līdz galam"},n4:"Spoguļi",e1:"Spoguļu regulēšana",e2:"Kā noregulēt sānu spoguļus: horizonts pa vidu un sava automašīna 1/4–1/3 platuma.",e3:"Atvērt",mir:{ph:"Sānu spoguļu regulēšana",psub:"Skats no vadītāja vietas: kā noregulēt sānu spoguļus, lai redzētu gan blakus joslas, gan automašīnas aizmugurē."},ml:{h:"horizonts pa vidu",c:"sava automašīna: 1/4–1/3 no spoguļa",k:"automašīna aizmugurē vienmēr pie horizonta",L:"kreisais spogulis",R:"labais spogulis",s:"redzamības sektors",top:"skats no augšas",a:"blakus josla",b:"situācija aizmugurē"},n5:"Marķējums",g1:"Ceļa apzīmējumi",g2:"Nepārtrauktā, pārtrauktā, dubultā un dzeltenā līnija: kur drīkst šķērsot un kur nē.",g3:"Atvērt",mk:{ph:"Ceļa apzīmējumi (līnijas)",psub:"Skats no augšas. Pamatā Ceļu satiksmes noteikumi (MK noteikumi Nr. 279), mācību nolūkos; neaizstāj noteikumu tekstu."},kl:{k0:"drīkst: pārkārtošanās",k1:"aizliegts",k2:"aizliegts",k3a:"drīkst: no pārtrauktās puses",k3b:"aizliegts: no nepārtrauktās puses",k4:"944: apstāties drīkst",k5:"943: apstāties un stāvēt aizliegts"},
+  lab:{L:"kreisais aizmugures stūris",R:"labais priekšējais stūris",B1:"kaimiņa tālākais sāns",D1:"1–1,5 m",E:"vienāds attālums",B2:"attālums aizmugurē",M:"labais spogulis: kontrole",K1:"nepabraucām",K2:"pārbraucām",K3:"stop: pārāk tuvu",K4:"stūri tuvu",U1:"nepieskaroties apmalei",U2:"ceļa platums",E1:"bremzēšanas ceļš"},wh:{g1:"Uz priekšu",g2:"Atpakaļgaita",g0:"Stāvam",s:"Stūre: ",l:"pa kreisi",r:"pa labi",c:"taisni",u:"apgr.",lim:"līdz galam"},n4:"Spoguļi",e1:"Spoguļu regulēšana",e2:"Kā noregulēt sānu spoguļus: horizonts pa vidu un sava automašīna 1/4–1/3 platuma.",e3:"Atvērt",mir:{ph:"Sānu spoguļu regulēšana",psub:"Skats no vadītāja vietas: kā noregulēt sānu spoguļus, lai redzētu gan blakus joslas, gan automašīnas aizmugurē."},ml:{h:"horizonts pa vidu",c:"sava automašīna: 1/4–1/3 no spoguļa",k:"automašīna aizmugurē vienmēr pie horizonta",L:"kreisais spogulis",R:"labais spogulis",s:"redzamības sektors",top:"skats no augšas",a:"blakus josla",b:"situācija aizmugurē"},n5:"Marķējums",g1:"Ceļa apzīmējumi",g2:"Nepārtrauktā, pārtrauktā, dubultā un dzeltenā līnija: kur drīkst šķērsot un kur nē.",g3:"Atvērt",mk:{ph:"Ceļa apzīmējumi (līnijas)",psub:"Skats no augšas. Pamatā Ceļu satiksmes noteikumi (MK noteikumi Nr. 279), mācību nolūkos; neaizstāj noteikumu tekstu."},kl:{k0:"drīkst: pārkārtošanās",k1:"aizliegts",k2:"aizliegts",k3a:"drīkst: no pārtrauktās puses",k3b:"aizliegts: no nepārtrauktās puses",k4:"944: apstāties drīkst",k5:"943: apstāties un stāvēt aizliegts"},
   rev2:{ph:"Novietošana atpakaļgaitā: 2. variants",psub:"Skats no augšas. 2. variants: automašīna nepabrauca līdz sākuma pozīcijai un, braucot atpakaļ, tuvojas kreisajai (brūnajai) automašīnai."},
   rev3:{ph:"Novietošana atpakaļgaitā: 3.a variants",psub:"Skats no augšas. 3.a variants: sākuma pozīcija pārbraukta; pēc apstāšanās un stūres iztaisnošanas turpinām kā 1. variantā."},
   rev4:{ph:"Novietošana atpakaļgaitā: 3.b variants",psub:"Skats no augšas. 3.b variants: sākuma pozīcija pārbraukta; pēc tam vajadzīga korekcija uz priekšu, kā 2. variantā."},
-  vr:["1. variants","2. variants: nepabraucām","3.a variants: pārbraucām","3.b variants: pārbraucām + uz priekšu"]}};
+  vr:["1. variants","2. variants: nepabraucām","3.a variants: pārbraucām","3.b variants: pārbraucām + uz priekšu"],
+  n6:"Kase",n7:"Apgriešanās",n8:"Bremzēšana",ev:["1. daļa: 1.–2. punkts","2. daļa: 3.–4. punkts"],dn:{ut:"Gatavs: apgriešanās pabeigta",eb:"Gatavs"},z1:"Avārijas bremzēšana",z2:"Ar 30 km/h: drošības pārbaude, bremzēšana ar visu spēku un apstāšanās pēc iespējas īsākā laikā.",z3:"Atvērt",eb:{ph:"Avārijas bremzēšana",psub:"Skats no augšas: braucot ar 30 km/h, lūdz avārijas apstāties. Mācību nolūkos; niansēs un eksāmena prasības skaidro instruktors."},el:{kmh:"km/h",b1:"Aizmugurē tuvu automašīna: bremzēt bīstami",ok:"Aizmugurē neviena nav",br1:"Bremze līdz galam",br2:"ABS darbojas: riteņi nebloķējas",st:"Stāvam"},y1:"Apgriešanās uz brauktuves",y2:"Apgriešanās trīs kustībās: atļauta vieta, drošība, ceļa platums un trīs kustības.",y3:"Atvērt",ut:{ph:"Apgriešanās uz brauktuves",psub:"Skats no augšas: zilā automašīna apgriežas trīs kustībās: uz priekšu, atpakaļ, uz priekšu. Mācību nolūkos; niansēs un eksāmena prasības skaidro instruktors."},ul:{ns:"zīmes nav",nl:"aizlieguma iezīmējuma nav",b1:"Traucējums: citam vadītājam",b2:"būs jāmaina ātrums vai virziens",ok:"Traucējumu nav: var sākt",chk:"Pārliecināmies par drošību"},x1:"Kases aparāts",x2:"Eksāmena uzdevums: piebrauciet pie aparāta, apstājieties 10 cm no spoguļa un nospiediet pogu. Galvenais: ātrums.",x3:"Atvērt",
+  ca:{ph:"Kases aparāts",psub:"Skats no augšas, tuvplāns un skats no aizmugures. Mācību nolūkos; niansēs un eksāmena prasības skaidro instruktors."},
+  cl:{v:"ātrums",m:"kases aparāts",k0:"jo tuvāk, jo lēnāk",lm:"pēdējais metrs: pēc iespējas lēnāk",g:"10 cm",sh:"pleca augstums",top:"tuvplāns",front:"skats no aizmugures",n:"neitrāle",hb:"stāvbremze",btn:"poga",mf:"pārāk ātri: pārbraucām",mfar:"pārāk tālu: nevar aizsniegt",mnear:"pārāk tuvu: var aizķert",mok:"pareizi",reason:"Iemesls gandrīz vienmēr ir ātrums",c1:"Lēni: jo tuvāk, jo lēnāk",c2:"Pēdējais metrs pēc iespējas lēnāk",c3:"No spoguļa līdz aparātam 10 cm, pēc acumēra",c4:"Neitrāle un stāvbremze",c5:"Logs, roka, poga"}}};
 /* ---------- scenes ---------- */
 function pk(x,c){return '<g transform="translate('+x+',277) rotate(90)"><rect x="-50" y="-22" width="100" height="44" rx="8" fill="'+c+'"/><rect x="2" y="-17" width="18" height="34" rx="3" fill="#000" opacity=".25"/></g>'}
 var bgPar='<rect x="-100" width="1100" height="330" fill="var(--road)"/><rect x="-100" y="330" width="1100" height="70" fill="var(--walk)"/><rect x="-100" y="328" width="1100" height="4" fill="var(--mark)" opacity=".7"/><line x1="-100" y1="150" x2="1000" y2="150" stroke="var(--mark)" stroke-width="3" stroke-dasharray="28 22" opacity=".8"/><rect x="200" y="286" width="100" height="44" rx="8" fill="var(--p2)"/><rect x="270" y="291" width="16" height="34" rx="3" fill="#000" opacity=".25"/><rect x="480" y="286" width="100" height="44" rx="8" fill="var(--p1)"/><rect x="550" y="291" width="16" height="34" rx="3" fill="#000" opacity=".25"/><rect x="305" y="284" width="170" height="46" rx="6" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 6" opacity=".8"/>';
@@ -169,12 +179,12 @@ var bgRev2='<rect x="-100" y="-100" width="1100" height="500" fill="var(--road)"
 var KL=57,DM=32,sw=0;
 function ad(dp,dl){return dp*Math.PI/180*KL/Math.tan(dl*Math.PI/180)}
 var PARS=[{n:0,d:3200,dist:630,st:0},{n:0,d:5000,k:0},{n:1,d:700,st:DM},{n:1,d:2300,dist:ad(-35,DM),st:DM},{n:1,d:5000,k:1},{n:2,d:600,st:0},{n:2,d:1600,dist:-52.3,st:0},{n:2,d:5000,k:2},{n:3,d:700,st:-DM},{n:3,d:2300,dist:ad(35,-DM),st:-DM},{n:3,d:500,st:0},{n:3,d:1000,dist:-18,st:0},{n:3,d:5000,k:3},{n:4,d:1500,dist:16,st:0}];
-function kin(s,u){var e=ease(u),d=s.dist?s.dist*e:0,dl=s.st,x,y,f,R;
+function kin(s,u){var e=s.q?1-(1-u)*(1-u):s.l?u:ease(u),d=s.dist?s.dist*e:0,dl=s.st,x,y,f,R;
  if(Math.abs(dl)<.01){f=s.f0;x=s.x0+d*Math.cos(f);y=s.y0+d*Math.sin(f)}
  else{R=KL/Math.tan(dl*Math.PI/180);f=s.f0+d/R;x=s.x0+R*(Math.sin(f)-Math.sin(s.f0));y=s.y0-R*(Math.cos(f)-Math.cos(s.f0))}
  return{x:x+29*Math.cos(f),y:y+29*Math.sin(f),a:f*180/Math.PI,st:s.dist?s.st:s.sp+(s.st-s.sp)*e,g:s.dist?(s.dist>0?1:-1):0,s:s,rx:x,ry:y}}
 function prep(){var x=cur.r0[0],y=cur.r0[1],f=cur.r0[2]*Math.PI/180,sp=0;
- S.forEach(function(s){s.x0=x;s.y0=y;s.f0=f;s.sp=sp;if(s.st===undefined)s.st=sp;var e=kin(s,1);x=e.rx;y=e.ry;f=e.a*Math.PI/180;sp=s.st})}
+ S.forEach(function(s){if(s.rs){x=s.rs[0];y=s.rs[1];f=s.rs[2]*Math.PI/180;sp=0}s.x0=x;s.y0=y;s.f0=f;s.sp=sp;if(s.st===undefined)s.st=sp;var e=kin(s,1);x=e.rx;y=e.ry;f=e.a*Math.PI/180;sp=s.st})}
 function wheel(p){var d=p.st||0,u=UI[lang].wh;sw+=(d-sw)*.3;
  $("fw1").setAttribute("transform","translate(28,-23) rotate("+sw.toFixed(1)+")");
  $("fw2").setAttribute("transform","translate(28,23) rotate("+sw.toFixed(1)+")");
@@ -368,12 +378,178 @@ var REV4A=[REV3A[0],REV3A[1],REV3A[2],
  [{f:[323,266],to:[318,266],m:3,lab:{t:"K3",L:[300,226,"end"],P:[230,352,"end"]}}],
  [{cp:1,l:[25,24],to:[392,337],m:1},{cp:1,l:[25,-24],to:[318,337],m:1,lab:{t:"E",L:[355,126,"middle"],P:[255,300,"start"]}}],
  REV3A[4]];
-var RV=['rev','rev2','rev3','rev4'],RH=['#reverse','#reverse2','#reverse3','#reverse4'];
-function buildChips(){var v=$("vr"),on=RV.indexOf(page);if(on<0){v.hidden=true;return}v.hidden=false;v.innerHTML='';
- UI[lang].vr.forEach(function(lbl,i){var b=document.createElement('button');b.className='s'+(i==on?' on':'');b.textContent=lbl;b.onclick=function(){location.hash=RH[i]};v.appendChild(b)})}
+var RV=['rev','rev2','rev3','rev4'],RH=['#reverse','#reverse2','#reverse3','#reverse4'],EV=[],EH=[];
+function buildChips(){var v=$("vr"),isE=EV.indexOf(page)>=0,on=isE?EV.indexOf(page):RV.indexOf(page),LB=isE?UI[lang].ev:UI[lang].vr,HH=isE?EH:RH;if(on<0){v.hidden=true;return}v.hidden=false;v.innerHTML='';
+ LB.forEach(function(lbl,i){var b=document.createElement('button');b.className='s'+(i==on?' on':'');b.textContent=lbl;b.onclick=function(){location.hash=HH[i]};v.appendChild(b)})}
+var CAW={ru:[
+ {t:"Подъезд: медленно",d:"Большинство ошибок из-за скорости: не успеваете довернуть руль и оказываетесь далеко, слишком близко или проезжаете вперёд. Чем ближе к аппарату, тем медленнее.",c:"Контрольная точка: скорость падает по мере приближения. Подъезжайте так медленно, чтобы успевать корректировать руль."},
+ {t:"Последний метр и остановка",d:"Последний метр едьте как можно медленнее. Остановитесь так, чтобы от бокового зеркала до аппарата было примерно 10 см (на глаз), а аппарат оказался на уровне плеча водителя.",c:"Контрольная точка: от зеркала до аппарата около 10 см; аппарат на уровне плеча водителя."},
+ {t:"Нейтраль и стояночный тормоз",d:"Остановившись, включите нейтраль и затяните стояночный тормоз.",c:"Контрольная точка: нейтраль и стояночный тормоз включены."},
+ {t:"Окно и кнопка",d:"Опустите боковое стекло, дотянитесь до аппарата и нажмите кнопку.",c:"Контрольная точка: стекло опущено, рука достаёт до кнопки без лишних наклонов."},
+ {t:"Типичные ошибки",d:"Слишком быстро: проскочили вперёд. Слишком далеко: не дотянуться. Слишком близко: опасно, можно задеть зеркалом. Причина почти всегда в скорости.",c:"Контрольная точка: скорость определяет всё: подъехали медленно, успели довернуть руль, остановились ровно."},
+ {t:"Итог",d:"Медленно, последний метр как можно медленнее, 10 см на глаз, нейтраль, стояночный тормоз, окно, кнопка.",c:"Итог: низкая скорость — главное условие точной остановки."}],
+lv:[
+ {t:"Piebraukšana: lēni",d:"Lielākā daļa kļūdu rodas ātruma dēļ: neizdodas laikus pagriezt stūri un automašīna ir pārāk tālu, pārāk tuvu vai pabrauc garām. Jo tuvāk aparātam, jo lēnāk.",c:"Kontrolpunkts: ātrums samazinās tuvojoties. Brauciet tik lēni, lai paspētu koriģēt stūri."},
+ {t:"Pēdējais metrs un apstāšanās",d:"Pēdējo metru brauciet pēc iespējas lēnāk. Apstājieties tā, lai no sānu spoguļa līdz aparātam būtu apmēram 10 cm (pēc acumēra), bet aparāts atrastos vadītāja pleca augstumā.",c:"Kontrolpunkts: no spoguļa līdz aparātam apmēram 10 cm; aparāts vadītāja pleca augstumā."},
+ {t:"Neitrāle un stāvbremze",d:"Apstājoties, ieslēdziet neitrāli un pievelciet stāvbremzi.",c:"Kontrolpunkts: neitrāle un stāvbremze ieslēgta."},
+ {t:"Logs un poga",d:"Nolaidiet sānu logu, aizsniedziet aparātu un nospiediet pogu.",c:"Kontrolpunkts: logs nolaists, roka aizsniedz pogu bez liekas noliekšanās."},
+ {t:"Tipiskās kļūdas",d:"Pārāk ātri: pārbraucām. Pārāk tālu: nevar aizsniegt. Pārāk tuvu: bīstami, var aizķert ar spoguli. Iemesls gandrīz vienmēr ir ātrums.",c:"Kontrolpunkts: ātrums nosaka visu: piebraucāt lēni, paspējāt pagriezt stūri, apstājāties precīzi."},
+ {t:"Kopsavilkums",d:"Lēni, pēdējais metrs pēc iespējas lēnāk, 10 cm pēc acumēra, neitrāle, stāvbremze, logs, poga.",c:"Kopsavilkums: zems ātrums ir galvenais nosacījums precīzai apstāšanās vietai."}]};
+var CAS=[
+ {n:0,d:5040,l:1,k:0,set:{sg:0,neu:0,hb:0,win:0,arm:0,btn:0,mm:0,ck:0},to:{sg:.504}},
+ {n:1,d:4960,l:1,k:1,to:{sg:1}},{n:1,d:5000,k:1,to:{}},
+ {n:2,d:1400,to:{neu:1,hb:1}},{n:2,d:1500,k:2,to:{}},
+ {n:3,d:1500,to:{win:1}},{n:3,d:1500,to:{arm:1}},{n:3,d:700,to:{btn:1}},{n:3,d:4000,k:3,to:{}},
+ {n:4,d:7000,k:4,set:{mm:1},to:{}},
+ {n:5,d:7000,l:1,k:5,set:{mm:0,ck:0},to:{ck:1}}];
+var CAK=['sg','neu','hb','win','arm','btn','mm','ck'];
+function caprep(){var st={sg:0,neu:0,hb:0,win:0,arm:0,btn:0,mm:0,ck:0};CAS.forEach(function(s){var a=Object.assign({},st,s.set||{});s.from=a;s.to=Object.assign({},a,s.to);st=s.to})}
+function capos(sg){var f=1-Math.pow(1-sg,3),sm=f*f*(3-2*f);return[240+(215.4-240)*sm,520+(192-520)*f]}
+function cacar(x,y,a,ln){ln=ln||0;return '<g transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+a.toFixed(2)+')"><rect x="-36" y="-90" width="72" height="180" rx="16" fill="var(--me)" stroke="#0d2a4a" stroke-opacity=".5" stroke-width="2"/><rect x="-27" y="-58" width="54" height="30" rx="8" fill="#26313b"/><rect x="-27" y="44" width="54" height="22" rx="8" fill="#26313b"/><rect x="-32" y="-90" width="14" height="6" fill="#fff3c0"/><rect x="18" y="-90" width="14" height="6" fill="#fff3c0"/><rect x="-32" y="84" width="14" height="6" fill="#e5473d"/><rect x="18" y="84" width="14" height="6" fill="#e5473d"/><rect x="-41.4" y="-50" width="5.4" height="14" rx="2" fill="#1a1a1a"/><rect x="36" y="-50" width="5.4" height="14" rx="2" fill="#1a1a1a"/><ellipse cx="'+(-25-3*ln)+'" cy="-40" rx="11" ry="5.5" fill="#4a5a6a" transform="rotate('+(-15*ln)+' '+(-25-3*ln)+' -40)"/><circle cx="'+(-25-5*ln)+'" cy="-43" r="8" fill="#e8c9a0" stroke="#7a5a30" stroke-width="1"/></g>'}
+function camk(id,col,rev){return '<marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="'+(rev?'auto-start-reverse':'auto')+'"><path d="M0 0L10 5L0 10z" fill="'+col+'"/></marker>'}
+function caln(pts,da,dbl){return '<polyline points="'+pts+'" fill="none" stroke="#f0b73a" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round" '+(dbl?'marker-start="url(#ca1)" ':'')+'marker-end="url(#ca1)" style="'+da+'"/>'}
+function camini(ox,oy,kind,cl){var mx=ox+16,my=oy+52,g={fast:6,far:26,near:-2,ok:3}[kind],cxm=mx+14+g+4+13,cy=oy+82-(kind=='fast'?64:0),ok=kind=='ok',c='';
+ c+='<rect x="'+ox+'" y="'+oy+'" width="170" height="156" rx="10" fill="var(--road)" stroke="var(--line)"/><rect x="'+ox+'" y="'+oy+'" width="'+(mx+14-ox)+'" height="156" rx="10" fill="var(--walk)"/>';
+ c+='<rect x="'+mx+'" y="'+my+'" width="14" height="36" rx="3" fill="#33465a"/><circle cx="'+(mx+10)+'" cy="'+(my+18)+'" r="2.4" fill="#e5473d"/>';
+ c+='<g transform="translate('+cxm+','+cy+')"><rect x="-13" y="-32" width="26" height="64" rx="7" fill="var(--me)" stroke="#0d2a4a" stroke-opacity=".5"/><rect x="-10" y="-20" width="20" height="11" rx="3" fill="#26313b"/><rect x="-17" y="-18" width="4" height="7" rx="1" fill="#1a1a1a"/></g>';
+ if(kind=='fast')c+='<polyline points="'+(cxm+34)+','+(oy+130)+' '+(cxm+34)+','+(oy+60)+'" fill="none" stroke="#e5473d" stroke-width="3" stroke-linecap="round" marker-end="url(#ca3)"/>';
+ c+='<text x="'+(ox+85)+'" y="'+(oy+146)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" class="hl">'+cl[{fast:'mf',far:'mfar',near:'mnear',ok:'mok'}[kind]]+'</text>';
+ return {g:c,ox:ox,oy:oy,ok:ok}}
+function caview(st,s,op){var cl=UI[lang].cl,k=s.k,da='stroke-dashoffset:'+(-t/25)+'px',Y='#f0b73a',o='';
+ o+='<defs>'+camk('ca1',Y,1)+camk('ca2','#3fbf6a')+camk('ca3','#e5473d')+'<clipPath id="cc"><rect x="0" y="0" width="360" height="340"/></clipPath></defs>';
+ o+=mtx(180,16,'middle',15,(s.n+1)+'. '+W[s.n].t,'var(--ink)');
+ var sg=st.sg,pc=capos(sg),p1=capos(Math.min(1,sg+.004)),ddy=p1[1]-pc[1],a=ddy<-.01?Math.atan((p1[0]-pc[0])/(-ddy))*180/Math.PI:0,cx=pc[0],cy=pc[1],v=Math.pow(1-sg,2),g=Math.max(0,(cx-41.4-170)/40);
+ var m='<g transform="translate(0,24)" clip-path="url(#cc)">';
+ if(st.mm>.5){
+  var cells=[camini(8,6,'fast',cl),camini(182,6,'far',cl),camini(8,170,'near',cl),camini(182,170,'ok',cl)];
+  cells.forEach(function(c){m+=c.g});
+  if(k!==undefined){m+='<g style="opacity:'+op+'">';cells.forEach(function(c){m+='<g transform="translate('+(c.ox+148)+','+(c.oy+20)+')">'+micon(0,0,c.ok)+'</g>'});m+='</g>'}
+  m+='</g>';o+=m;o+=mtx(180,382,'middle',15,cl.reason,'var(--ink)');return o}
+ m+='<rect x="0" y="0" width="170" height="340" fill="var(--walk)"/><rect x="170" y="0" width="190" height="340" fill="var(--road)"/>';
+ m+='<rect x="130" y="110" width="40" height="80" rx="6" fill="#33465a"/><rect x="136" y="118" width="22" height="28" rx="3" fill="#7fc8ff" opacity=".7"/><rect x="163" y="144" width="7" height="12" rx="2" fill="#1f2d3a"/><circle cx="166.5" cy="150" r="3" fill="'+(st.btn>.5?'#3fbf6a':'#e5473d')+'"/>';
+ m+=mtx(150,102,'middle',11,cl.m);
+ if(k===0||k===1)m+='<line x1="296" y1="232" x2="354" y2="232" stroke="'+Y+'" stroke-width="2" stroke-dasharray="5 4"/><line x1="296" y1="192" x2="354" y2="192" stroke="'+Y+'" stroke-width="2" stroke-dasharray="5 4"/><line x1="340" y1="192" x2="340" y2="232" stroke="'+Y+'" stroke-width="2"/>';
+ m+=cacar(cx,cy,a,st.arm);
+ if(st.arm>.01){var sx=cx-31-4*st.arm,sy=cy-42;m+='<polyline points="'+sx+','+sy+' '+(sx+(170-sx)*st.arm)+','+(sy+(150-sy)*st.arm)+'" fill="none" stroke="#e8c9a0" stroke-width="7" stroke-linecap="round"/>'}
+ /* HUD */
+ m+=mtx(10,16,'start',11,cl.v)+'<rect x="10" y="22" width="120" height="10" rx="5" fill="#000" fill-opacity=".25"/><rect x="10" y="22" width="'+(120*Math.min(1,v)).toFixed(1)+'" height="10" rx="5" fill="'+(v<.3?'#3fbf6a':v<.6?'#ffb000':'#e5473d')+'"/>';
+ m+='<rect x="10" y="44" width="30" height="26" rx="5" fill="'+(st.neu>.5?Y:'#000')+'" fill-opacity="'+(st.neu>.5?1:.3)+'"/>'+mtx(25,63,'middle',16,st.neu>.5?'N':'D',st.neu>.5?'#14212e':'#fff');
+ m+='<circle cx="98" cy="57" r="13" fill="'+(st.hb>.5?'#e5473d':'#000')+'" fill-opacity="'+(st.hb>.5?1:.3)+'"/>'+mtx(98,62,'middle',14,'P','#fff');
+ m+=mtx(25,84,'middle',10,cl.n)+mtx(98,84,'middle',10,cl.hb.split(' ')[0])+mtx(98,95,'middle',10,cl.hb.split(' ').slice(1).join(' '));
+ if(k!==undefined){m+='<g style="opacity:'+op+'">';
+  if(k===0)m+=caln('305,300 305,250',da)+mtx(350,330,'end',12,cl.k0);
+  if(k===1)m+=mtx(336,214,'end',11,cl.lm)+'<circle cx="171" cy="138" r="12" fill="none" stroke="'+Y+'" stroke-width="2"/>';
+  if(k===2)m+='<rect x="6" y="40" width="38" height="34" rx="7" fill="none" stroke="'+Y+'" stroke-width="2.5"/><circle cx="98" cy="57" r="17" fill="none" stroke="'+Y+'" stroke-width="2.5"/>';
+  if(k===3)m+=caln((cx-35)+','+(cy-42)+' 176,150',da);
+  m+='</g>'}
+ m+='</g>';o+=m;
+ /* bottom area */
+ if(s.n==5){var items=[cl.c1,cl.c2,cl.c3,cl.c4,cl.c5];o+='<rect x="8" y="372" width="344" height="190" rx="10" fill="var(--card)" stroke="var(--line)"/>';
+  items.forEach(function(tx,i){if(st.ck>i/5+.01)o+='<g transform="translate(30,'+(402+i*34)+')">'+micon(0,0,1)+'</g>'+mtx(54,408+i*34,'start',14,tx,'var(--ink)')});return o}
+ var gp=Math.min(60,g*120),ex=(k===1);
+ /* left inset: top view zoom */
+ o+='<g transform="translate(8,372)"><rect width="166" height="190" rx="10" fill="var(--card)" stroke="var(--line)"/>'+mtx(83,16,'middle',11,cl.top,'var(--ink)');
+ o+='<rect x="12" y="24" width="40" height="156" rx="4" fill="#33465a"/><rect x="'+(94+gp-40+gp*0)+'" y="0" width="0" height="0"/>';
+ var mx0=52+gp;o+='<rect x="'+mx0+'" y="84" width="18" height="30" rx="4" fill="#1a1a1a"/><rect x="'+(mx0+18)+'" y="24" width="'+Math.max(0,162-mx0-18)+'" height="156" fill="var(--me)" stroke="#0d2a4a" stroke-opacity=".5"/>';
+ if(gp<59){o+='<g style="opacity:'+(ex?op:1)+'">'+(gp>3?caln('52,70 '+mx0+',70',da,1):'')+mtx(Math.max(70,52+gp/2),56,'middle',13,cl.g)+'</g>'}
+ o+='</g>';
+ /* right inset: front view */
+ var x0c=52+gp,wy=40,wh=55;
+ o+='<g transform="translate(186,372)"><rect width="166" height="190" rx="10" fill="var(--card)" stroke="var(--line)"/>'+mtx(83,16,'middle',11,cl.front,'var(--ink)');
+ o+='<line x1="8" y1="170" x2="158" y2="170" stroke="var(--line)" stroke-width="2"/><rect x="8" y="72" width="22" height="98" fill="#33465a"/><rect x="23" y="78" width="7" height="12" rx="2" fill="#1f2d3a"/><circle cx="26.5" cy="84" r="3" fill="'+(st.btn>.5?'#3fbf6a':'#e5473d')+'"/>';
+ o+='<rect x="'+(30+gp)+'" y="96" width="18" height="14" rx="3" fill="#1a1a1a"/><rect x="'+(48+gp)+'" y="100" width="'+Math.max(0,160-48-gp)+'" height="70" fill="var(--me)" stroke="#0d2a4a" stroke-opacity=".5"/>';
+ o+='<rect x="'+(54+gp)+'" y="40" width="'+Math.max(0,160-54-gp)+'" height="60" fill="#26313b"/><g transform="rotate('+(-9*st.arm).toFixed(2)+' '+(85+gp)+' 100)"><circle cx="'+(85+gp)+'" cy="58" r="9" fill="#e8c9a0"/><rect x="'+(65+gp)+'" y="68" width="40" height="32" rx="7" fill="#4a5a6a"/></g>';
+ o+='<rect x="'+(54+gp)+'" y="'+(40+60*st.win)+'" width="'+Math.max(0,160-54-gp)+'" height="'+(60*(1-st.win))+'" fill="#6fa8c9" fill-opacity=".55"/>';
+ if(st.arm>.01){var ax=68+gp-4*st.arm,ay=76+st.arm;o+='<polyline points="'+ax+','+ay+' '+(ax+(30-ax)*st.arm)+','+(ay+(84-ay)*st.arm)+'" fill="none" stroke="#e8c9a0" stroke-width="6" stroke-linecap="round"/>'}
+ if(k===1)o+='<g style="opacity:'+op+'"><polyline points="30,76 '+(76+gp)+',76" fill="none" stroke="'+Y+'" stroke-width="2.5" stroke-dasharray="6 5" style="'+da+'"/>'+mtx(84,128,'middle',11,cl.sh)+'</g>';
+ if(k===3)o+='<g style="opacity:'+op+'"><circle cx="30" cy="84" r="11" fill="none" stroke="'+Y+'" stroke-width="2.5"/></g>';
+ o+='</g>';
+ return o}
+function cadraw(p){var s=p.s,e=p.e,fr=s.from,to=s.to,st={};CAK.forEach(function(k){st[k]=fr[k]+(to[k]-fr[k])*e});
+ $("cs").innerHTML=caview(st,s,((t-s.a)%1600)<1200?1:0);
+ items.forEach(function(li,i){li.className=i==s.n?"on":""});
+ $("tip").textContent=(s.k!==undefined&&W[s.n].c)?W[s.n].c:W[s.n].d;dyn()}
+
+var UTW={ru:[
+ {t:"Разрешённое место",d:"Разворот выполняется только там, где он разрешён: нет запрещающих знаков и запрещающей дорожной разметки.",c:"Контрольная точка: нет знака, запрещающего разворот, и нет запрещающей разметки (например, сплошной линии)."},
+ {t:"Безопасность и помехи",d:"Перед началом убедитесь в безопасности и отсутствии помех. Не начинайте манёвр, если из-за него другие водители будут вынуждены изменить скорость или направление движения.",c:"Контрольная точка: дорога свободна. Если кому-то придётся тормозить или менять направление, ждём."},
+ {t:"Ширина дороги",d:"Оцените ширину проезжей части. Если ширина позволяет, разворот выполняется за три движения.",c:"Контрольная точка: места хватает на три движения: вперёд, назад и снова вперёд."},
+ {t:"Движение 1: вперёд, руль влево",d:"Прижмитесь к крайнему правому положению. Поверните руль влево до упора и продолжайте движение вперёд до бордюра, не касаясь его колесом.",c:"Контрольная точка: остановитесь у бордюра, не касаясь его колесом."},
+ {t:"Движение 2: назад, руль вправо",d:"Включите заднюю передачу и поверните руль вправо до упора. Убедитесь в безопасности и двигайтесь назад до бордюра, не касаясь его колесом.",c:"Контрольная точка: остановитесь у бордюра, не касаясь его колесом."},
+ {t:"Движение 3: вперёд, руль влево",d:"Снова первая передача, руль влево: машина сразу выезжает в свою полосу.",c:"Контрольная точка: машина сразу выезжает в свою полосу."},
+ {t:"Продолжаем движение",d:"Выровняйте руль и продолжайте прямолинейное движение.",c:"Итог: разрешённое место, безопасность, ширина дороги и три движения: вперёд, назад, вперёд, колесом бордюр не касаемся."}],
+lv:[
+ {t:"Atļauta vieta",d:"Apgriešanos veic tikai tur, kur tā atļauta: nav aizliedzošu zīmju un aizliedzoša ceļa iezīmējuma.",c:"Kontrolpunkts: nav zīmes, kas aizliedz apgriešanos, un nav aizliedzoša iezīmējuma (piemēram, nepārtrauktās līnijas)."},
+ {t:"Drošība un traucējumi",d:"Pirms sākšanas pārliecinieties par drošību un traucējumu neesamību. Nesāciet manevru, ja tas liks citiem vadītājiem mainīt ātrumu vai braukšanas virzienu.",c:"Kontrolpunkts: ceļš ir brīvs. Ja kādam būs jākavē ātrums vai jāmaina virziens, gaidām."},
+ {t:"Ceļa platums",d:"Novērtējiet brauktuves platumu. Ja platums atļauj, apgriešanos veic trīs kustībās.",c:"Kontrolpunkts: vietas pietiek trim kustībām: uz priekšu, atpakaļ un atkal uz priekšu."},
+ {t:"1. kustība: uz priekšu, stūre pa kreisi",d:"Piespiedieties galējā labajā pozīcijā. Pagrieziet stūri pa kreisi līdz galam un turpiniet braukt uz priekšu līdz apmalei, nepieskaroties tai ar riteni.",c:"Kontrolpunkts: apstājieties pie apmales, nepieskaroties tai ar riteni."},
+ {t:"2. kustība: atpakaļ, stūre pa labi",d:"Ieslēdziet atpakaļgaitu un pagrieziet stūri pa labi līdz galam. Pārliecinieties par drošību un braucat atpakaļ līdz apmalei, nepieskaroties tai ar riteni.",c:"Kontrolpunkts: apstājieties pie apmales, nepieskaroties tai ar riteni."},
+ {t:"3. kustība: uz priekšu, stūre pa kreisi",d:"Atkal pirmais pārnesums, stūre pa kreisi: automašīna uzreiz izbrauc savā joslā.",c:"Kontrolpunkts: automašīna uzreiz izbrauc savā joslā."},
+ {t:"Turpinām braukt",d:"Iztaisnojiet stūri un turpiniet braukt taisni.",c:"Kopsavilkums: atļauta vieta, drošība, ceļa platums un trīs kustības: uz priekšu, atpakaļ, uz priekšu; ar riteni apmalei nepieskaramies."}]};
+var bgUt='<rect x="-100" y="-100" width="1100" height="500" fill="var(--walk)"/><rect x="-100" y="135" width="1100" height="195" fill="var(--road)"/><rect x="-100" y="131" width="1100" height="4" fill="var(--mark)" opacity=".7"/><rect x="-100" y="330" width="1100" height="4" fill="var(--mark)" opacity=".7"/>';
+var UTS=[{n:0,d:3200,dist:509,st:0},{n:0,d:5500,k:0,x:"zone"},
+ {n:1,d:8000,k:1,x:"safe"},
+ {n:2,d:6500,k:2,x:"ghost"},
+ {n:3,d:2500},{n:3,d:700,st:-DM},{n:3,d:2800,dist:124.1,st:-DM},{n:3,d:5000,k:3},
+ {n:4,d:900,st:DM,r:1},{n:4,d:3200,x:"chk",r:1},{n:4,d:2400,dist:-70.5,st:DM,r:1},{n:4,d:5000,k:4,r:1},
+ {n:5,d:900,st:-14},{n:5,d:3800,dist:230.5,st:-14,l:1},
+ {n:6,d:5400,dist:330,st:0,l:1},{n:6,d:2500,k:5}];
+var UTA=[[],[],
+ [{f:[560,135],to:[560,330],m:2,lab:{t:"U2",L:[568,238,"start"],P:[232,88,"middle"]}}],
+ [{cp:1,l:[50,-22],to:[474.2,135],m:1,lab:{t:"U1",L:[474,112,"middle"],P:[150,128,"start"]}}],
+ [{cp:1,l:[-50,-22],to:[483.8,330],m:1,lab:{t:"U1",L:[484,362,"middle"],P:[392,128,"end"]}}],
+ []];
+var UGQ=[[479.21,224.83,-77.95],[491.25,292.52,-122.23],[297.9,185.8,-180]];
+function SP(x,y){return port?[y,650-x]:[x,y]}
+function ucar(x,y,a,c,op){return '<g opacity="'+op+'" transform="translate('+x.toFixed(1)+','+y+') rotate('+a+')"><rect x="-50" y="-22" width="100" height="44" rx="8" fill="'+c+'"/><rect x="2" y="-17" width="18" height="34" rx="3" fill="#000" opacity=".25"/></g>'}
+function usign(x,y){return '<g transform="translate('+x+','+y+')" opacity=".55"><circle r="24" fill="#fff" stroke="#d63a30" stroke-width="5" stroke-dasharray="6 4"/><path d="M-7,9L-7,-3A7,7 0 0 1 7,-3L7,4" fill="none" stroke="#111" stroke-width="4"/><polygon points="1,3 13,3 7,12" fill="#111"/></g>'}
+function utx(p){var s=p.s,x=s.x,u=Math.min(1,Math.max(0,(t-s.a)/s.d)),g="",o="",U=UI[lang].ul,a,b,
+ tl=function(i,str){var q=port?[200,64+20*i]:[400,64+20*i];return mtx(q[0],q[1],"middle",port?13:14,str)},
+ ic=function(X,Y,ok,dx,dy){var q=SP(X,Y);return micon(q[0]+(dx||0),q[1]+(dy||0),ok)};
+ if(x=="zone"){
+  a=SP(230,72);o+=usign(a[0],a[1])+mtx(a[0],a[1]+(port?44:46),"middle",port?13:14,U.ns)+ic(230,72,1,port?0:44,port?-42:0);
+  b=SP(570,232);o+=mtx(b[0],b[1]+(port?30:34),"middle",port?13:14,U.nl)+ic(570,232,1,0,port?-22:-22)}
+ if(x=="safe"){
+  var f=u<.5?u/.5:1,op=u<.5?1:u<.62?1-(u-.5)/.12:0;
+  if(op>0){g+=ucar(190+55*f,297,0,"var(--p1)",op)+ucar(520-70*f,183,180,"var(--p2)",op);
+   if(u>.12&&u<.55){o+=ic(190+55*f+78,297,0)+ic(520-70*f-78,183,0);o+=tl(0,U.b1)+tl(1,U.b2)}}
+  if(u>=.66){o+=ic(400,232,1);o+=tl(0,U.ok)}}
+ if(x=="ghost"){UGQ.forEach(function(q,i){var r=q[2]*Math.PI/180,cx=q[0]+29*Math.cos(r),cy=q[1]+29*Math.sin(r);
+   g+='<g transform="translate('+cx.toFixed(1)+','+cy.toFixed(1)+') rotate('+q[2]+')"><rect x="-50" y="-22" width="100" height="44" rx="8" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/></g>';
+   var c=SP(cx,cy);o+='<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="11" fill="#f0b73a" stroke="#fff" stroke-width="2"/><text x="'+c[0].toFixed(1)+'" y="'+(c[1]+5).toFixed(1)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#10161c">'+(i+1)+'</text>'})}
+ if(x=="chk"){o+=ic(300,230,1);o+=tl(0,U.chk)}
+ $("xc").innerHTML=g;$("xt").innerHTML=o}
+
+var EBW={ru:[
+ {t:"Скорость 30 км/ч",d:"На экзамене вас просят экстренно остановиться. Двигайтесь со скоростью около 30 км/ч."},
+ {t:"Проверка безопасности",d:"Убедитесь, что сзади никого нет и торможение не приведёт к аварийной ситуации.",c:"Контрольная точка: сзади никого нет, торможение безопасно."},
+ {t:"Торможение",d:"Нажмите на тормоз со всей силы, как будто перед вами выбежал ребёнок. Сработает АБС, колёса не блокируются.",c:"Контрольная точка: педаль тормоза до упора, АБС работает."},
+ {t:"Остановка",d:"Машина останавливается за максимально короткое время.",c:"Контрольная точка: остановились, не доехав до препятствия."}],
+lv:[
+ {t:"Ātrums 30 km/h",d:"Eksāmenā jūs lūdz avārijas apstāties. Braucat ar ātrumu apmēram 30 km/h."},
+ {t:"Drošības pārbaude",d:"Pārliecinieties, ka aizmugurē neviena nav un bremzēšana neradīs avārijas situāciju.",c:"Kontrolpunkts: aizmugurē neviena nav, bremzēšana ir droša."},
+ {t:"Bremzēšana",d:"Nospiediet bremzes pedāli ar visu spēku, it kā jums priekšā būtu izskrējis bērns. Ieslēgsies ABS, riteņi nebloķējas.",c:"Kontrolpunkts: bremžu pedālis līdz galam, ABS darbojas."},
+ {t:"Apstāšanās",d:"Automašīna apstājas pēc iespējas īsākā laikā.",c:"Kontrolpunkts: apstājāmies, nesasniedzot šķērsli."}]};
+var bgEb=bgUt.replace('</rect><rect','</rect><rect')+'<line x1="-100" y1="232.5" x2="1000" y2="232.5" stroke="var(--mark)" stroke-width="3" stroke-dasharray="28 22" opacity=".6"/>';
+var EBS=[{n:0,d:1500,dist:255,st:0,l:1},{n:1,d:2500,dist:424,st:0,l:1,x:"b1"},
+ {n:2,d:900,rs:[-119,282,0]},{n:2,d:1000,dist:599,st:0,l:1,x:"c"},{n:2,d:200,dist:60,st:0,q:1,x:"b2"},{n:3,d:5000,k:0,x:"b3"}];
+var EBA=[[{f:[559,244],to:[619,244],m:2,lab:{t:"E1",L:[589,234,"middle"],P:[236,128,"end"]}}]];
+function ebx(p){var s=p.s,x=s.x,u=Math.min(1,Math.max(0,(t-s.a)/s.d)),g="",o="",E=UI[lang].el,kv=x=="b3"?0:x=="b2"?30*(1-u):30,
+ tl=function(i,str,sz){var q=port?[8,66+19*i]:[400,64+20*i];return mtx(q[0],q[1],port?"start":"middle",sz||(port?13:14),str)},
+ ic=function(X,Y,ok){var q=SP(X,Y);return micon(q[0],q[1],ok)};
+ if(x=="b1"){var op=u<.45?1:u<.55?1-(u-.45)/.1:0;
+  if(op>0)g+=ucar(p.x-160,282,0,"var(--p1)",op);
+  if(u>.2&&u<.55){o+=ic(p.x-90,282,0)+tl(0,E.b1)}
+  if(u>=.62){o+=ic(p.x-90,282,1)+tl(0,E.ok)}}
+ if(x=="b2"||x=="b3"){g+='<rect x="'+(p.x-64)+'" y="258" width="14" height="48" rx="7" fill="#ff2a1a" opacity=".6"/>';o+=tl(0,E.br1)+tl(1,E.br2)}
+ o+=tl(2,Math.round(kv)+" "+E.kmh,port?16:18);
+ $("xc").innerHTML=g;$("xt").innerHTML=o}
 var SC={
+ eb:{bg:bgEb,W:EBW,start:[-90,282,0],kin:1,r0:[-119,282,0],ui:"eb",S:EBS,A:EBA,xd:ebx},
+ ut:{bg:bgUt,W:UTW,start:[-90,297,0],kin:1,r0:[-119,297,0],ui:"ut",S:UTS,A:UTA,xd:utx},
  mir:{bg:"",W:MIR,ui:"mir",mir:1,S:MIRS},
  mk:{bg:"",W:MKW,ui:"mk",mk:1,S:MKS},
+ ca:{bg:"",W:CAW,ui:"ca",ca:1,S:CAS},
  rev2:{bg:bgRev3,W:REV2W,start:[-90,178,0],kin:1,r0:[-119,178,0],ui:"rev2",S:REV2S,A:REV2A},
  rev3:{bg:bgRev3,W:REV3W,start:[-90,170,0],kin:1,r0:[-119,170,0],ui:"rev3",S:REV3S,A:REV3A},
  rev4:{bg:bgRev3,W:REV4W,start:[-90,170,0],kin:1,r0:[-119,170,0],ui:"rev4",S:REV4S,A:REV4A},
@@ -392,9 +568,9 @@ var SC={
 };
 /* ---------- engine ---------- */
 var lang="lv",key="par",cur,S,A,W,T=0,t=0,playing=true,speed=1,last=null,speeds=[1,.5,2],si=0,port=false,page="home";
-function load(k){key=k;cur=SC[k];S=cur.S;A=cur.A;T=0;S.forEach(function(s,i){s.a=T;T+=s.d;s.from=i?S[i-1].to:cur.start});if(cur.kin)prep();$("bg").innerHTML=cur.bg;t=0;playing=true;if(cur.mir)mprep();if(cur.mk)mkprep();$("s").style.display=(cur.mir||cur.mk)?"none":"";$("ms").style.display=cur.mir?"":"none";$("ks").style.display=cur.mk?"":"none";$("wh").style.display=(cur.mir||cur.mk)?"none":"";mkItems(cur.W.ru.length)}
+function load(k){key=k;cur=SC[k];S=cur.S;A=cur.A;T=0;S.forEach(function(s,i){s.a=T;T+=s.d;s.from=i?S[i-1].to:cur.start});if(cur.kin)prep();$("bg").innerHTML=cur.bg;$("xc").innerHTML="";$("xt").innerHTML="";t=0;playing=true;if(cur.mir)mprep();if(cur.mk)mkprep();if(cur.ca)caprep();$("s").style.display=(cur.mir||cur.mk||cur.ca)?"none":"";$("ms").style.display=cur.mir?"":"none";$("ks").style.display=cur.mk?"":"none";$("cs").style.display=cur.ca?"":"none";$("wh").style.display=(cur.mir||cur.mk||cur.ca)?"none":"";mkItems(cur.W.ru.length)}
 function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
-function pose(t){for(var i=0;i<S.length;i++){var s=S[i];if(t<=s.a+s.d||i==S.length-1){var u=Math.min(1,Math.max(0,(t-s.a)/s.d)),e=s.l?u:ease(u);if(cur.mir||cur.mk)return{s:s,u:u,e:e};if(cur.kin)return kin(s,u);return{st:s.st||0,g:s.r?-1:(s.to[0]!=s.from[0]||s.to[1]!=s.from[1]?1:0),x:s.from[0]+(s.to[0]-s.from[0])*e,y:s.from[1]+(s.to[1]-s.from[1])*e,a:s.from[2]+(s.to[2]-s.from[2])*e,s:s}}}}
+function pose(t){for(var i=0;i<S.length;i++){var s=S[i];if(t<=s.a+s.d||i==S.length-1){var u=Math.min(1,Math.max(0,(t-s.a)/s.d)),e=s.l?u:ease(u);if(cur.mir||cur.mk||cur.ca)return{s:s,u:u,e:e};if(cur.kin)return kin(s,u);return{st:s.st||0,g:s.r?-1:(s.to[0]!=s.from[0]||s.to[1]!=s.from[1]?1:0),x:s.from[0]+(s.to[0]-s.from[0])*e,y:s.from[1]+(s.to[1]-s.from[1])*e,a:s.from[2]+(s.to[2]-s.from[2])*e,s:s}}}}
 function wp(P,l){var r=P[2]*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[P[0]+l[0]*c-l[1]*s,P[1]+l[0]*s+l[1]*c]}
 var items=[];function mkItems(n){$("st").innerHTML="";items=[];for(var i=0;i<n;i++)items.push(mk(i))}
 function mk(i){var li=document.createElement("li"),b=document.createElement("button");
@@ -426,15 +602,15 @@ function arrowsOld(p){var g=$("ar"),k=p.s.k,x=$("at");
  d.setAttribute("cx",f[0]);d.setAttribute("cy",f[1]);o.setAttribute("cx",a.to[0]);o.setAttribute("cy",a.to[1]);
  if(a.t){var q=port?a.lpP:a.lpL;x.setAttribute("x",q[0]);x.setAttribute("y",q[1]);x.setAttribute("text-anchor",q[2]);x.textContent=UI[lang].lab[a.t]}else x.textContent=""}
 function dyn(){var u=UI[lang];$("pp").textContent=t>=T?u.again:playing?u.pause:u.resume;$("sp").textContent=u.speed+(speed==.5?"0,5":speed)+"×"}
-function draw(){var p=pose(t);if(cur.mir){mirror(p);return}if(cur.mk){mkdraw(p);return}
+function draw(){var p=pose(t);if(cur.mir){mirror(p);return}if(cur.mk){mkdraw(p);return}if(cur.ca){cadraw(p);return}
  $("car").setAttribute("transform","translate("+p.x+","+p.y+") rotate("+p.a+")");
  var rev=p.s.r&&t<T;$("rl1").setAttribute("fill",rev?"#fff":"#e5473d");$("rl2").setAttribute("fill",rev?"#fff":"#e5473d");
- var pts=[];for(var q=0;q<=t;q+=60){var o=pose(q),r=o.a*Math.PI/180;pts.push((o.x-50*Math.cos(r)).toFixed(1)+","+(o.y-50*Math.sin(r)).toFixed(1))}
+ var q0=0;S.forEach(function(s){if(s.rs&&s.a<=t)q0=s.a});var pts=[];for(var q=q0;q<=t;q+=60){var o=pose(q),r=o.a*Math.PI/180;pts.push((o.x-50*Math.cos(r)).toFixed(1)+","+(o.y-50*Math.sin(r)).toFixed(1))}
  $("trail").setAttribute("points",pts.join(" "));
  items.forEach(function(li,i){li.className=i==p.s.n?"on":""});
- arrows(p);dyn();wheel(p);
+ arrows(p);if(cur.xd)cur.xd(p);dyn();wheel(p);
  $("tip").textContent=(p.s.k!==undefined&&W[p.s.n].c)?W[p.s.n].c:W[p.s.n].d;
- $("lbl").textContent=t>=T?UI[lang].done:(p.s.n+1)+". "+W[p.s.n].t}
+ $("lbl").textContent=t>=T?(UI[lang].dn[cur.ui]||UI[lang].done):(p.s.n+1+(cur.off||0))+". "+W[p.s.n].t}
 function loop(ts){
  if(page=="home"){last=null;requestAnimationFrame(loop);return}
  if(last==null)last=ts;
@@ -444,15 +620,15 @@ $("pp").onclick=function(){if(t>=T){t=0;playing=true;return}playing=!playing};
 $("rs").onclick=function(){t=0;playing=true};
 $("sp").onclick=function(){si=(si+1)%3;speed=speeds[si]};
 function txt(){var u=UI[lang];W=cur.W[lang];
- ["n1","n2","n3","n4","n5","g1","g2","g3","lg","h1","lead","c1","c2","c3","d1","d2","d3","e1","e2","e3","f1"].forEach(function(k){$(k).textContent=u[k]});
+ ["n1","n2","n3","n4","n5","n6","n7","n8","y1","y2","y3","z1","z2","z3","g1","g2","g3","x1","x2","x3","lg","h1","lead","c1","c2","c3","d1","d2","d3","e1","e2","e3","f1"].forEach(function(k){$(k).textContent=u[k]});
  $("rs").textContent=u.reset;
  var su=u[cur.ui];$("ph").textContent=su.ph;$("psub").textContent=su.psub;
  document.documentElement.lang=lang;$("s").setAttribute("aria-label",su.ph);
  document.title="GoDrive – "+(page=="home"?u.h1:su.ph);
- items.forEach(function(li,i){li.firstChild.innerHTML="<b>"+(i+1)+". "+W[i].t+"</b><span>"+W[i].d+"</span>"});buildChips()}
-function route(){var h=location.hash;page=h=="#parking"?"par":h=="#reverse"?"rev":h=="#mirrors"?"mir":h=="#markings"?"mk":h=="#reverse2"?"rev2":h=="#reverse3"?"rev3":h=="#reverse4"?"rev4":"home";
+ items.forEach(function(li,i){li.firstChild.innerHTML="<b>"+(i+1+(cur.off||0))+". "+W[i].t+"</b><span>"+W[i].d+"</span>"});buildChips()}
+function route(){var h=location.hash;page=h=="#parking"?"par":h=="#reverse"?"rev":h=="#mirrors"?"mir":h=="#markings"?"mk":h=="#reverse2"?"rev2":h=="#reverse3"?"rev3":h=="#reverse4"?"rev4":h=="#cash"?"ca":h=="#uturn"?"ut":h=="#brake"?"eb":h=="#brake2"?"eb":"home";
  $("home").hidden=page!="home";$("lesson").hidden=page=="home";
- $("n1").className=page=="home"?"on":"";$("n2").className=page=="par"?"on":"";$("n3").className=/^rev/.test(page)?"on":"";$("n4").className=page=="mir"?"on":"";$("n5").className=page=="mk"?"on":"";
+ $("n1").className=page=="home"?"on":"";$("n2").className=page=="par"?"on":"";$("n3").className=/^rev/.test(page)?"on":"";$("n4").className=page=="mir"?"on":"";$("n5").className=page=="mk"?"on":"";$("n6").className=page=="ca"?"on":"";$("n7").className=page=="ut"?"on":"";$("n8").className=page=="eb"?"on":"";
  if(page!="home"){load(page);setMode()}
  txt();window.scrollTo(0,0)}
 $("lg").onclick=function(){lang=lang=="lv"?"ru":"lv";txt()};
