@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="lv">
 <head>
-<!-- build: v25 braking two runs in one animation, 2026-11-30 -->
+<!-- build: v26 mobile hamburger menu, 2026-12-01 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GoDrive – Mācību materiāli</title>
@@ -52,12 +52,14 @@ li.on button{border-color:var(--sig);box-shadow:inset 0 0 0 2px var(--sig)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
 footer div{max-width:1080px;margin:0 auto;padding:16px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 [hidden]{display:none!important}
-@media (max-width:760px){.lay{grid-template-columns:1fr}svg{max-height:64vh}h1{font-size:1.5rem}nav{margin-left:0;width:100%;justify-content:space-between}nav a,nav button{padding:8px 8px}}
+#mb{display:none}
+@media (max-width:760px){#mb{display:block;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:var(--brand-ink);border-radius:6px;font-size:1.4rem;line-height:1;min-width:46px;min-height:44px;cursor:pointer}nav{display:none;flex-direction:column;align-items:stretch;gap:2px;width:100%;margin:0}header.open nav{display:flex}nav a,nav button{text-align:left;padding:12px 10px;min-height:44px;font-size:1.05rem}nav button{margin-top:4px}.lay{grid-template-columns:1fr}svg{max-height:64vh}h1{font-size:1.5rem}nav{margin-left:0;width:100%;justify-content:space-between}nav a,nav button{padding:8px 8px}}
 </style>
 </head>
 <body>
 <header><div class="hd">
  <a class="logo" href="#home"><i></i>GoDrive</a>
+ <button id="mb" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
  <nav><a id="n1" href="#home"></a><a id="n2" href="#parking"></a><a id="n3" href="#reverse"></a><a id="n4" href="#mirrors"></a><a id="n5" href="#markings"></a><a id="n6" href="#cash"></a><a id="n7" href="#uturn"></a><a id="n8" href="#brake"></a><button id="lg"></button></nav>
 </div></header>
 <main>
@@ -634,6 +636,9 @@ function route(){var h=location.hash;page=h=="#parking"?"par":h=="#reverse"?"rev
 $("lg").onclick=function(){lang=lang=="lv"?"ru":"lv";txt()};
 addEventListener("hashchange",route);addEventListener("resize",setMode);
 load("par");setMode();route();requestAnimationFrame(loop);
+(function(){var hd=document.querySelector("header"),mb=$("mb");function cl(){hd.classList.remove("open");mb.setAttribute("aria-expanded","false")}
+ mb.onclick=function(){var o=hd.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false")};
+ document.querySelectorAll("nav a,.logo").forEach(function(a){a.addEventListener("click",cl)});window.addEventListener("hashchange",cl)})();
 })();
 </script>
 </body>
